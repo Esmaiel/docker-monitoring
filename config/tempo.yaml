@@ -1,0 +1,35 @@
+server:
+  http_listen_port: 3200  # Tempo API & UI port
+
+distributor:
+  receivers:               # Accept traces in common formats
+    jaeger:
+      protocols:
+        thrift_http:
+        grpc:
+        thrift_binary:
+        thrift_compact:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+    zipkin:
+
+ingester:
+  trace_idle_period: 10s   # How long to wait before flushing traces
+  max_block_bytes: 1_000_000
+  max_block_duration: 5m
+
+compactor:
+  compaction:
+    block_retention: 1h    # How long to keep blocks before deleting
+
+storage:
+  trace:
+    backend: local         # Local storage (for dev/test)
+    local:
+      path: /tmp/tempo/traces
+    wal:
+      path: /tmp/tempo/wal
